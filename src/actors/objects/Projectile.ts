@@ -5,17 +5,19 @@ import {
   CollisionType,
 } from "excalibur";
 
+import { PISTOL_CONFIG } from "../../config/WeaponConfig";
+
 export class Projectile extends Actor {
   private direction: Vector;
-  private speed = 500;
+  private speed = PISTOL_CONFIG.speed;
 
-  constructor(position: Vector, direction: Vector, onEnemyKilled: () => void) {
+  constructor( position: Vector, direction: Vector ) {
     super({
       name: "Projectile",
       pos: position,
-      width: 8,
-      height: 8,
-      color: Color.Yellow,
+      width: PISTOL_CONFIG.width,
+      height: PISTOL_CONFIG.height,
+      color: Color.Yellow, //alterar para imagem? 
       collisionType: CollisionType.Passive,
     });
 

@@ -1,11 +1,14 @@
 import { DefaultLoader, Engine, ExcaliburGraphicsContext, Scene, SceneActivationContext } from "excalibur";
 import { Player } from "../actors/player";
+import { AmmoIndicator } from "../actors/objects/AmmoIndicator";
 
 export class MyLevel extends Scene {
     override onInitialize(engine: Engine): void {
         // Scene.onInitialize is where we recommend you perform the composition for your game
-        const player = new Player();
+        const ammoIndicator = new AmmoIndicator();
+        const player = new Player( this, ammoIndicator );
         this.add(player); // Actors need to be added to a scene to be drawn
+        this.add(ammoIndicator);
     }
 
     override onPreLoad(loader: DefaultLoader): void {

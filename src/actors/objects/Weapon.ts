@@ -1,10 +1,15 @@
-import { Engine, Vector } from "excalibur";
+import { Engine, Scene, Vector } from "excalibur";
 import { Projectile } from "./Projectile";
-import { AmmoSystem } from "./AmmoSystem";
+import { AmmoSystem } from "../../systems/AmmoSystem";
 
-export class Weapon //adicionar estaca e editar o modo de tiro (recarregável)
+export class Weapon //adicionar estaca
 {
-  private ammoSystem = new AmmoSystem();
+  private ammoSystem: AmmoSystem;
+
+  constructor( scene: Scene ){
+    this.ammoSystem = new AmmoSystem( scene ); //cena?
+  }
+
 
   get currentAmmo(): number 
   {
@@ -17,13 +22,12 @@ export class Weapon //adicionar estaca e editar o modo de tiro (recarregável)
 
     if (wasLastAmmo === null) return;
 
-    const projectile = new Projectile(position, direction, () =>  this.ammoSystem.recoverOnKill(wasLastAmmo),
-    );
+    const projectile = new Projectile( position, direction );
 
     engine.add(projectile);
   }
 
-  update(elapsedMs: number, isCharging: boolean): void {
-    this.ammoSystem.update(elapsedMs, isCharging);
+  setCharging( isCharging: boolean ): void {
+    this.ammoSystem.setCharging(isCharging);
   }
 }
