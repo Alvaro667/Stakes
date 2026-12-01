@@ -1,7 +1,8 @@
 export const PISTOL_CONFIG = {
-  magSize: 6,
-  shootCooldown: 1500,
-  reloadAmmoTime: 3000,
+  maxCharges: 6,
+  shootCooldown: 500,
+  autoReloadTime: 6000,
+  quickReloadTime: 1000,
 
   speed: 500, //bullet
   width: 8,

@@ -17,7 +17,7 @@ import {
 import { PLAYER_CONFIG } from "./../config/PlayerConfig";
 import { WEAPON_CONFIG } from "./../config/WeaponConfig";
 
-import { AmmoIndicator } from "./objects/AmmoIndicator";
+import { AmmoIndicator } from "./../ui/AmmoIndicator";
 import { Weapon } from "./objects/Weapon";
 
 
@@ -118,10 +118,12 @@ export class Player extends Actor {
 
     this.handleMouseAim(engine);
 
-    this.weapon.setCharging(this.isCharging);
+    if (engine.input.keyboard.wasPressed(Keys.R)) this.weapon.quickReload();
+
+    //this.weapon.setCharging(this.isCharging);
 
     this.ammoIndicator.pos = this.pos.add(vec(0, WEAPON_CONFIG.hudDistance));
-    this.ammoIndicator.updateAmmo(this.weapon.currentAmmo);
+    this.ammoIndicator.updateAmmo(this.weapon.currentCharge);
   }
 
   override onPostUpdate(engine: Engine, elapsedMs: number): void {

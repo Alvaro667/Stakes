@@ -7,27 +7,29 @@ export class Weapon //adicionar estaca
   private ammoSystem: AmmoSystem;
 
   constructor( scene: Scene ){
-    this.ammoSystem = new AmmoSystem( scene ); //cena?
+    this.ammoSystem = new AmmoSystem( scene, 20 ); 
   }
 
 
-  get currentAmmo(): number 
+  get currentCharge(): number 
   {
-    return this.ammoSystem.currentAmmo;
+    return this.ammoSystem.currentCharge;
   } 
 
   shoot(engine: Engine, position: Vector, direction: Vector): void 
   {
-    const wasLastAmmo = this.ammoSystem.consumeAmmo();
-
-    if (wasLastAmmo === null) return;
+    if (!this.ammoSystem.tryToAttack()) return;
 
     const projectile = new Projectile( position, direction );
 
     engine.add(projectile);
   }
 
-  setCharging( isCharging: boolean ): void {
-    this.ammoSystem.setCharging(isCharging);
+  quickReload(){
+    this.ammoSystem.tryToQuickReload();
   }
+
+  /*setCharging( isCharging: boolean ): void {
+    this.ammoSystem.setCharging(isCharging);
+  }*/
 }

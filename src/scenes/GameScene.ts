@@ -1,6 +1,6 @@
 import { DefaultLoader, Engine, ExcaliburGraphicsContext, Scene, SceneActivationContext } from "excalibur";
 import { Player } from "../actors/player";
-import { AmmoIndicator } from "../actors/objects/AmmoIndicator";
+import { AmmoIndicator } from "../ui/AmmoIndicator";
 
 export class MyLevel extends Scene {
     override onInitialize(engine: Engine): void {

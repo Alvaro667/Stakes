@@ -6,12 +6,12 @@ import {
   vec
 } from "excalibur";
 
-import { WEAPON_CONFIG, PISTOL_CONFIG } from "../../config/WeaponConfig";
-import { Z }  from "../../config/WorldConfig";
+import { WEAPON_CONFIG, PISTOL_CONFIG } from "../config/WeaponConfig";
+import { Z }  from "../config/WorldConfig";
 
 export class AmmoIndicator extends Actor {
   private bar = new Rectangle({ height: WEAPON_CONFIG.hudHeight, width: WEAPON_CONFIG.hudWidth, color: Color.Yellow });
-  private widthPerAmmo = WEAPON_CONFIG.hudWidth / PISTOL_CONFIG.magSize;
+  private widthPerAmmo = WEAPON_CONFIG.hudWidth / PISTOL_CONFIG.maxCharges;
 
   constructor() {
     super({
@@ -26,10 +26,10 @@ export class AmmoIndicator extends Actor {
 
     // this.graphics.anchor = vec(0, 0); //fica com origem a esquerda? eu acho
 
-    this.updateAmmo(PISTOL_CONFIG.magSize);
+    this.updateAmmo(PISTOL_CONFIG.maxCharges);
   }
 
-  updateAmmo(currentAmmo: number): void {
-    this.bar.width = currentAmmo * this.widthPerAmmo;
+  updateAmmo(currentCharge: number): void {
+    this.bar.width = currentCharge * this.widthPerAmmo;
   }
 }
