@@ -1,5 +1,6 @@
 import {
   Actor,
+  Scene,
   Keys,
   PointerButton,
   PointerEvent,
@@ -14,6 +15,9 @@ import {
 } from "excalibur";
 //import { Resources } from "./resources";
 import { PLAYER_CONFIG } from "./../config/PlayerConfig";
+import { WEAPON_CONFIG } from "./../config/WeaponConfig";
+
+import { AmmoIndicator } from "./../ui/AmmoIndicator";
 import { Weapon } from "./objects/Weapon";
 
 
@@ -32,8 +36,9 @@ import { Weapon } from "./objects/Weapon";
 
 export class Player extends Actor {
   private isCharging = false;
-  private weapon = new Weapon();
-  constructor() {
+  private weapon: Weapon;
+  private ammoIndicator: AmmoIndicator;
+  constructor( scene: Scene, ammoIndicator: AmmoIndicator ) {
     super({
       // Giving your actor a name is optional, but helps in debugging using the dev tools or debug mode
       // https://github.com/excaliburjs/excalibur-extension/
@@ -46,6 +51,9 @@ export class Player extends Actor {
       // anchor: vec(0, 0), // Actors default center colliders and graphics with anchor (0.5, 0.5)
       // collisionType: CollisionType.Active, // Collision Type Active means this participates in collisions read more https://excaliburjs.com/docs/collisiontypes
     });
+
+    this.weapon = new Weapon( scene );
+    this.ammoIndicator = ammoIndicator;
 
     this.graphics.add(
       new Rectangle({
@@ -110,7 +118,12 @@ export class Player extends Actor {
 
     this.handleMouseAim(engine);
 
-    this.weapon.update(elapsedMs, this.isCharging);
+    if (engine.input.keyboard.wasPressed(Keys.R)) this.weapon.quickReload();
+
+    //this.weapon.setCharging(this.isCharging);
+
+    this.ammoIndicator.pos = this.pos.add(vec(0, WEAPON_CONFIG.hudDistance));
+    this.ammoIndicator.updateAmmo(this.weapon.currentCharge);
   }
 
   override onPostUpdate(engine: Engine, elapsedMs: number): void {
@@ -165,7 +178,7 @@ export class Player extends Actor {
 
     if (direction.magnitude === 0) return;
 
-    this.rotation = direction.toAngle();
+    this.rotation = direction.toAngle(); //mudar posteriormente para a rotação da arma
   }
 
   private shoot(engine: Engine): void {
