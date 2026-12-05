@@ -1,7 +1,10 @@
 export const TILE_SIZE = 16;
-export const CHUNK: { rows: Number; columns: Number; raio: Number } = {
+export const CHUNK: { rows: number; columns: number; raio: number } = {
     rows: 64, columns: 64, raio: 1
 };
+export const N_TILES: { ruas: number, calcadas: number, predios: number } = {
+    ruas: 4, calcadas: 1, predios: 10 //tiles
+}
 
 export const DURACAO_DIA = 720000; //720000 ms = 12 minutes
 export const DURACAO_NOITE = 720000;
