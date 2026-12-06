@@ -9,7 +9,7 @@ import {
 import { TILE_SIZE, CHUNK, Z } from "../config/WorldConfig";
 import { Resources } from "../resources/resources";
 import { generateLevel } from "../world/ChunkGenerator";
-import { pixelToChunk } from "../world/CoordsConverter";
+import { chunkToPixel } from "../world/CoordsConverter";
 
 
 type Sprites = {
@@ -55,14 +55,16 @@ export function buildMap(coord: Vector, seed: number, scene:Scene){
         tileHeight: TILE_SIZE,
     });
     tilemap.z = Z.chao;
-    tilemap.pos = pixelToChunk(coord);
+    console.log("Coordenada do tilemap: " + coord + ", pos do tilemap: " + chunkToPixel(coord))
+    tilemap.pos = chunkToPixel(coord);
 
-    const level = generateLevel(seed, tilemap.pos);
+    const level = generateLevel(seed, coord);
 
     level.forEach((linha, y) => {
         linha.forEach((elemento, x) => {
-            if (elemento == "w") tilemap.getTile(x, y)?.addGraphic(sprites.predio);
+            if (elemento == "w") tilemap.getTile(x, y)?.addGraphic(sprites.calcada);
             if (elemento == " ") tilemap.getTile(x, y)?.addGraphic(sprites.rua);
+            if (elemento == "c") tilemap.getTile(x, y)?.addGraphic(sprites.casa);
         });
     });
 
