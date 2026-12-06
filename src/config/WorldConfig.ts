@@ -1,6 +1,6 @@
 export const TILE_SIZE = 16;
-export const CHUNK: { rows: number; columns: number; raio: number } = {
-    rows: 64, columns: 64, raio: 1
+export const CHUNK: { rows: number; columns: number; size:number, raio: number } = {
+    rows: 64, columns: 64, size:64, raio: 1
 };
 export const N_TILES: { ruas: number, calcadas: number, predios: number } = {
     ruas: 4, calcadas: 1, predios: 10 //tiles
