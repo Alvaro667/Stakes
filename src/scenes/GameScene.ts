@@ -12,13 +12,16 @@ import { Player } from "../actors/player";
 import { AmmoIndicator } from "../ui/AmmoIndicator";
 import { buildMap } from "../world/ChunkLoader";
 import { worldSeed } from "../world/CoordsConverter";
+import { CAMERA } from "../config/WorldConfig";
+
 
 
 export class MyLevel extends Scene {
 
-    private baseSeed = undefined; //input do usuário
+    private baseSeed: number | undefined = undefined; //input do usuário
     private seed = worldSeed(this.baseSeed)
     private chunkCoordenadas = vec(0, 0);
+    private player!: Player;
 
 
 
@@ -26,12 +29,18 @@ export class MyLevel extends Scene {
     override onInitialize(engine: Engine): void {
         // Scene.onInitialize is where we recommend you perform the composition for your game
         const ammoIndicator = new AmmoIndicator();
-        const player = new Player(this, ammoIndicator);
-        this.add(player); // Actors need to be added to a scene to be drawn
+        this.player = new Player(this, ammoIndicator);
+        this.add(this.player); // Actors need to be added to a scene to be drawn
         this.add(ammoIndicator);
+        this.camera.pos = this.player.pos;
+        this.camera.strategy.elasticToActor(this.player, CAMERA.elasticity, CAMERA.friction);
+        this.camera.zoom = CAMERA.zoom;
+
 
         buildMap(this.chunkCoordenadas, this.seed, this)
         buildMap(this.chunkCoordenadas.add(Vector.Left), this.seed, this)
+        buildMap(this.chunkCoordenadas.add(Vector.Down), this.seed, this)
+        buildMap(this.chunkCoordenadas.add(Vector.Down).add(Vector.Left), this.seed, this)
         //console.log(ChunkGenerator.generateLevel(123456, this.chunkCoordenadas));
     }
 
