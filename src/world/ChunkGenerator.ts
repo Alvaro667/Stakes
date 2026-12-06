@@ -1,8 +1,8 @@
-import { Random, vec, Vector } from "excalibur";
+import { Random, /*vec,*/ Vector } from "excalibur";
 import { CHUNK, N_TILES } from "../config/WorldConfig";
 
 const D: number[][] = [
-    [ 0,  1],
+    [ 0,  1], //trocar por vetor depois?
     [ 0, -1],
     [ 1,  0],
     [-1,  0],
@@ -118,41 +118,37 @@ function geraLabirinto(seed: number, chunkCoords: Vector): string[][] {
 }
 
 function LabToLev(CoordLabirinto: number): number{
-    return Math.min(Math.max(0, -(N_TILES.ruas/2) + Math.ceil(CoordLabirinto/2)*N_TILES.ruas + Math.floor(CoordLabirinto/2)*(N_TILES.predios + 2*N_TILES.calcadas)), 64);
+    return Math.min(Math.max(0, -(N_TILES.ruas/2) + Math.ceil(CoordLabirinto/2)*N_TILES.ruas + Math.floor(CoordLabirinto/2)*(N_TILES.predios + 2*N_TILES.calcadas)), CHUNK.size);//normalmente seria size - 1, mas usei size para ajudar na comparação 
 }
 
+export function generateLevel(seed: number, chunk: Vector): string[][] {
 
+    let labirinto = geraLabirinto(seed, chunk);
+    var labDir = geraLabirinto(seed, chunk.add(Vector.Right)); //conferir se tá certo mesmo
+    var labInf = geraLabirinto(seed, chunk.add(Vector.Down));
 
-export class ChunkGenerator {
-    static generateLevel(seed: number, chunk: Vector): string[][] {
+    for (let linha = 0; linha < labirinto.length; linha++) labirinto[linha][labirinto[0].length - 1] = labDir[linha][0];
+    labirinto[labirinto.length - 1] = labInf[0];
 
-        let labirinto = geraLabirinto(seed, chunk);
-        var labDir = geraLabirinto(seed, chunk.add(vec(1,0)));
-        var labInf = geraLabirinto(seed, chunk.add(vec(0,1)));
-        
-        for(let linha = 0; linha < labirinto.length; linha ++) labirinto[linha][labirinto[0].length - 1] = labDir[linha][0];        
-        labirinto[labirinto.length - 1] = labInf[0];
+    //conversão de labirinto para level
 
-        //conversão de labirinto para level
+    let level: string[][] = [];
 
-        let level: string[][] = [];
-
-        for (let linha = 0; linha < CHUNK.rows; linha++) {
-            level[linha] = [];
-            for (let coluna = 0; coluna < CHUNK.columns; coluna++) level[linha][coluna] = " ";
-        }
-
-        for (let linha = 0; linha < labirinto.length; linha++){
-            for (let coluna = 0; coluna < labirinto[0].length; coluna++) {
-                level[LabToLev(linha)][LabToLev(coluna)] = labirinto[linha][coluna];
-                for (let repete = LabToLev(coluna) + 1; repete < LabToLev(coluna + 1); repete++) level[LabToLev(linha)][repete] = level[LabToLev(linha)][LabToLev(coluna)];
-            }
-            for (let repete = LabToLev(linha) + 1; repete < LabToLev(linha + 1); repete++) level[repete] = [...level[LabToLev(linha)]];
-        } 
-
-        //fim da conversão de labirinto para level
-
-        return level;
-
+    for (let linha = 0; linha < CHUNK.rows; linha++) {
+        level[linha] = [];
+        for (let coluna = 0; coluna < CHUNK.columns; coluna++) level[linha][coluna] = " ";
     }
+
+    for (let linha = 0; linha < labirinto.length; linha++) {
+        for (let coluna = 0; coluna < labirinto[0].length; coluna++) {
+            level[LabToLev(linha)][LabToLev(coluna)] = labirinto[linha][coluna];
+            for (let repete = LabToLev(coluna) + 1; repete < LabToLev(coluna + 1); repete++) level[LabToLev(linha)][repete] = level[LabToLev(linha)][LabToLev(coluna)];
+        }
+        for (let repete = LabToLev(linha) + 1; repete < LabToLev(linha + 1); repete++) level[repete] = [...level[LabToLev(linha)]];
+    }
+
+    //fim da conversão de labirinto para level
+
+    return level;
+
 }
