@@ -45,7 +45,7 @@ export class Player extends Actor {
       // Chrome: https://chromewebstore.google.com/detail/excalibur-dev-tools/dinddaeielhddflijbbcmpefamfffekc
       // Firefox: https://addons.mozilla.org/en-US/firefox/addon/excalibur-dev-tools/
       name: 'Player',
-      pos: vec(150, 150),
+      pos: vec(350, 150),
       width: PLAYER_CONFIG.width,
       height: PLAYER_CONFIG.height,
       // anchor: vec(0, 0), // Actors default center colliders and graphics with anchor (0.5, 0.5)

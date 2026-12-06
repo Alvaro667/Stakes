@@ -1,5 +1,6 @@
 import { Random, /*vec,*/ Vector } from "excalibur";
 import { CHUNK, N_TILES } from "../config/WorldConfig";
+import { ORIGEM } from "./stamps/ChunkZero";
 
 const D: number[][] = [
     [ 0,  1], //trocar por vetor depois?
@@ -113,6 +114,14 @@ function geraLabirinto(seed: number, chunkCoords: Vector): string[][] {
     //abre espaços no labirinto, não quero que as ruas sejam um literal labirinto, apenas que sejam conectadas
     for (let linha = 0; linha < labirinto.length; linha += 2) for (let coluna = 1; coluna < labirinto[0].length; coluna += 2) if (RNGchunk.integer(1, 100) < 30) labirinto[linha][coluna] = " ";
     for (let linha = 1; linha < labirinto.length; linha += 2) for (let coluna = 0; coluna < labirinto[0].length; coluna += 2) if (RNGchunk.integer(1, 100) < 30) labirinto[linha][coluna] = " ";
+
+    if(chunkCoords.equals(Vector.Zero)){
+        ORIGEM.forEach((linha, y) => {
+            linha.forEach((elemento, x) => {
+                labirinto[y][x] = elemento;
+            });
+        });
+    }
 
     return labirinto;
 }
