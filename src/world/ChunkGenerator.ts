@@ -1,6 +1,7 @@
 import { Random, /*vec,*/ Vector } from "excalibur";
 import { CHUNK, N_TILES } from "../config/WorldConfig";
 import { ORIGEM } from "./stamps/ChunkZero";
+import { chunkSeed } from "./CoordsConverter";
 
 const D: number[][] = [
     [ 0,  1], //trocar por vetor depois?
@@ -34,18 +35,18 @@ function direcaoVizinho(matriz: string[][], lCel: number, cCel: number, RNG: Ran
 }
 
 function geraLabirinto(seed: number, chunkCoords: Vector): string[][] {
-    const RNGchunk = new Random(seed + chunkCoords.x*1000000 + chunkCoords.y);
+    const RNGchunk = new Random(chunkSeed(seed, chunkCoords, "terreno"));
     
     let labirinto: string[][] = [
-        [" ", "w", " ", "w", " ", "w", " ", "w", " "],
-        ["w", "w", "w", "w", "w", "w", "w", "w", "w"],
-        [" ", "w", " ", "w", " ", "w", " ", "w", " "],
-        ["w", "w", "w", "w", "w", "w", "w", "w", "w"],
-        [" ", "w", " ", "w", " ", "w", " ", "w", " "],
-        ["w", "w", "w", "w", "w", "w", "w", "w", "w"],
-        [" ", "w", " ", "w", " ", "w", " ", "w", " "],
-        ["w", "w", "w", "w", "w", "w", "w", "w", "w"],
-        [" ", "w", " ", "w", " ", "w", " ", "w", " "]
+        [" ", "s", " ", "s", " ", "s", " ", "s", " "],
+        ["s", "s", "s", "s", "s", "s", "s", "s", "s"],
+        [" ", "s", " ", "s", " ", "s", " ", "s", " "],
+        ["s", "s", "s", "s", "s", "s", "s", "s", "s"],
+        [" ", "s", " ", "s", " ", "s", " ", "s", " "],
+        ["s", "s", "s", "s", "s", "s", "s", "s", "s"],
+        [" ", "s", " ", "s", " ", "s", " ", "s", " "],
+        ["s", "s", "s", "s", "s", "s", "s", "s", "s"],
+        [" ", "s", " ", "s", " ", "s", " ", "s", " "]
     ]//talvez eu aumente os chunks?
     
     let visitados: boolean[][] = [];
@@ -112,8 +113,8 @@ function geraLabirinto(seed: number, chunkCoords: Vector): string[][] {
                 labirinto[linha][coluna] = " ";
 
     //abre espaços no labirinto, não quero que as ruas sejam um literal labirinto, apenas que sejam conectadas
-    for (let linha = 0; linha < labirinto.length; linha += 2) for (let coluna = 1; coluna < labirinto[0].length; coluna += 2) if (RNGchunk.integer(1, 100) < 30) labirinto[linha][coluna] = " ";
-    for (let linha = 1; linha < labirinto.length; linha += 2) for (let coluna = 0; coluna < labirinto[0].length; coluna += 2) if (RNGchunk.integer(1, 100) < 30) labirinto[linha][coluna] = " ";
+    for (let linha = 0; linha < labirinto.length; linha += 2) for (let coluna = 1; coluna < labirinto[0].length; coluna += 2) if (RNGchunk.integer(1, 100) < 40) labirinto[linha][coluna] = " ";
+    for (let linha = 1; linha < labirinto.length; linha += 2) for (let coluna = 0; coluna < labirinto[0].length; coluna += 2) if (RNGchunk.integer(1, 100) < 40) labirinto[linha][coluna] = " ";
 
     if(chunkCoords.equals(Vector.Zero)){
         ORIGEM.forEach((linha, y) => {
@@ -128,6 +129,16 @@ function geraLabirinto(seed: number, chunkCoords: Vector): string[][] {
 
 function LabToLev(CoordLabirinto: number): number{
     return Math.min(Math.max(0, -(N_TILES.ruas/2) + Math.ceil(CoordLabirinto/2)*N_TILES.ruas + Math.floor(CoordLabirinto/2)*(N_TILES.predios + 2*N_TILES.calcadas)), CHUNK.size);//normalmente seria size - 1, mas usei size para ajudar na comparação 
+}
+
+function ehCalcada(xLevel: number, yLevel: number, level: string[][]): boolean{
+    var ruaVizinha = false;
+    for (let h = - 1; h <= 1; h++) {
+        for (let v = - 1; v <= 1; v++) {
+            if(celValida(level, xLevel + h, yLevel + v) && level[xLevel + h][yLevel + v] == " ") ruaVizinha = true; 
+        }   
+    }
+    return ruaVizinha;
 }
 
 export function generateLevel(seed: number, chunk: Vector): string[][] {
@@ -155,6 +166,8 @@ export function generateLevel(seed: number, chunk: Vector): string[][] {
         }
         for (let repete = LabToLev(linha) + 1; repete < LabToLev(linha + 1); repete++) level[repete] = [...level[LabToLev(linha)]];
     }
+
+    for (let linha = 0; linha < level.length; linha++) for (let coluna = 0; coluna < level[0].length; coluna++) if((level[linha][coluna]) == "s" && !ehCalcada(linha, coluna, level)) level[linha][coluna] = "b";
 
     //fim da conversão de labirinto para level
 
