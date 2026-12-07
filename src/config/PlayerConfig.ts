@@ -3,8 +3,8 @@ export const PLAYER_CONFIG = {
   height: 32,
   speed: 200,
   acceleration: 0,
-  colliderWidth: 16,
-  colliderHeight: 32,
+  colliderWidth: 14,
+  colliderHeight: 30,
 
   maxHealth: 100,
   damageCooldown: 500,

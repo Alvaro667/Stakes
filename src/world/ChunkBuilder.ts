@@ -60,10 +60,15 @@ export function buildMap(coord: Vector, seed: number){
 
     level.forEach((linha, y) => {
         linha.forEach((elemento, x) => {
-            if (elemento == "s") tilemap.getTile(x, y)?.addGraphic(sprites.calcada);
-            if (elemento == " ") tilemap.getTile(x, y)?.addGraphic(sprites.rua);
-            if (elemento == "c") tilemap.getTile(x, y)?.addGraphic(sprites.casa);
-            if (elemento == "b") tilemap.getTile(x, y)?.addGraphic(sprites.predio);
+            const tile = tilemap.getTile(x, y);
+            if(!tile) return;
+            if (elemento == "s") tile.addGraphic(sprites.calcada);
+            if (elemento == " ") tile.addGraphic(sprites.rua);
+            if (elemento == "c") tile.addGraphic(sprites.casa);
+            if (elemento == "b"){
+                tile.addGraphic(sprites.predio);
+                tile.isSolid = true;
+            }
         });
     });
 

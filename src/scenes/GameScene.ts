@@ -6,12 +6,11 @@ import {
     SceneActivationContext,
 } from "excalibur";
 
-import { Player } from "../actors/Player";
+import { Player } from "../actors/PlayerTemp";
 import { AmmoIndicator } from "../ui/AmmoIndicator";
 import { chunkLoader } from "../world/ChunkManager";
 import { worldSeed } from "../world/CoordsConverter";
 import { CAMERA } from "../config/WorldConfig";
-
 
 
 export class MyLevel extends Scene {
@@ -30,7 +29,7 @@ export class MyLevel extends Scene {
         this.player = new Player(this, ammoIndicator);
         this.add(this.player); // Actors need to be added to a scene to be drawn
         this.add(ammoIndicator);
-        this.camera.pos = this.player.pos;
+        this.camera.pos.clone(this.player.pos);
         this.camera.strategy.elasticToActor(this.player, CAMERA.elasticity, CAMERA.friction);
         this.camera.zoom = CAMERA.zoom;
 
