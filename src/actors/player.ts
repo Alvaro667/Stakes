@@ -10,14 +10,14 @@ import {
   Color,
   Collider,
   CollisionContact, 
-  //CollisionType,
+  CollisionType,
   Engine, 
 } from "excalibur";
 //import { Resources } from "./resources";
-import { PLAYER_CONFIG } from "./../config/PlayerConfig";
-import { WEAPON_CONFIG } from "./../config/WeaponConfig";
+import { PLAYER_CONFIG } from "../config/PlayerConfig";
+import { WEAPON_CONFIG } from "../config/WeaponConfig";
 
-import { AmmoIndicator } from "./../ui/AmmoIndicator";
+import { AmmoIndicator } from "../ui/AmmoIndicator";
 import { Weapon } from "./objects/Weapon";
 
 
@@ -49,7 +49,7 @@ export class Player extends Actor {
       width: PLAYER_CONFIG.width,
       height: PLAYER_CONFIG.height,
       // anchor: vec(0, 0), // Actors default center colliders and graphics with anchor (0.5, 0.5)
-      // collisionType: CollisionType.Active, // Collision Type Active means this participates in collisions read more https://excaliburjs.com/docs/collisiontypes
+      collisionType: CollisionType.Active, // Collision Type Active means this participates in collisions read more https://excaliburjs.com/docs/collisiontypes
     });
 
     this.weapon = new Weapon( scene );

@@ -4,13 +4,11 @@ import {
     ExcaliburGraphicsContext,
     Scene,
     SceneActivationContext,
-    vec,
-    Vector,
 } from "excalibur";
 
-import { Player } from "../actors/player";
+import { Player } from "../actors/Player";
 import { AmmoIndicator } from "../ui/AmmoIndicator";
-import { buildMap } from "../world/ChunkLoader";
+import { chunkLoader } from "../world/ChunkManager";
 import { worldSeed } from "../world/CoordsConverter";
 import { CAMERA } from "../config/WorldConfig";
 
@@ -20,7 +18,7 @@ export class MyLevel extends Scene {
 
     private baseSeed: number | undefined = undefined; //input do usuário
     private seed = worldSeed(this.baseSeed)
-    private chunkCoordenadas = vec(0, 0);
+    private chunks = new chunkLoader(this, this.seed);
     private player!: Player;
 
 
@@ -36,11 +34,6 @@ export class MyLevel extends Scene {
         this.camera.strategy.elasticToActor(this.player, CAMERA.elasticity, CAMERA.friction);
         this.camera.zoom = CAMERA.zoom;
 
-
-        buildMap(this.chunkCoordenadas, this.seed, this)
-        buildMap(this.chunkCoordenadas.add(Vector.Left), this.seed, this)
-        buildMap(this.chunkCoordenadas.add(Vector.Down), this.seed, this)
-        buildMap(this.chunkCoordenadas.add(Vector.Down).add(Vector.Left), this.seed, this)
         //console.log(ChunkGenerator.generateLevel(123456, this.chunkCoordenadas));
     }
 
@@ -59,7 +52,7 @@ export class MyLevel extends Scene {
     }
 
     override onPreUpdate(engine: Engine, elapsedMs: number): void {
-
+        this.chunks.update(this.player.pos);
         // Called before anything updates in the scene
     }
 

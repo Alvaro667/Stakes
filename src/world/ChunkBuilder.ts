@@ -1,5 +1,4 @@
 import { 
-    Scene,
     Sprite,
     SpriteSheet,
     TileMap,
@@ -8,8 +7,8 @@ import {
 
 import { TILE_SIZE, CHUNK, Z } from "../config/WorldConfig";
 import { Resources } from "../resources/resources";
-import { generateLevel } from "../world/ChunkGenerator";
-import { chunkToPixel } from "../world/CoordsConverter";
+import { generateLevel } from "./ChunkGenerator";
+import { chunkToPixel } from "./CoordsConverter";
 
 
 type Sprites = {
@@ -47,7 +46,7 @@ sprites = {
     casa: spriteSheet.getSprite(0, 3),
 }
 
-export function buildMap(coord: Vector, seed: number, scene:Scene){
+export function buildMap(coord: Vector, seed: number){
     tilemap = new TileMap({
         rows: CHUNK.rows,
         columns: CHUNK.columns,
@@ -55,18 +54,18 @@ export function buildMap(coord: Vector, seed: number, scene:Scene){
         tileHeight: TILE_SIZE,
     });
     tilemap.z = Z.chao;
-    console.log("Coordenada do tilemap: " + coord + ", pos do tilemap: " + chunkToPixel(coord))
     tilemap.pos = chunkToPixel(coord);
 
     const level = generateLevel(seed, coord);
 
     level.forEach((linha, y) => {
         linha.forEach((elemento, x) => {
-            if (elemento == "w") tilemap.getTile(x, y)?.addGraphic(sprites.calcada);
+            if (elemento == "s") tilemap.getTile(x, y)?.addGraphic(sprites.calcada);
             if (elemento == " ") tilemap.getTile(x, y)?.addGraphic(sprites.rua);
             if (elemento == "c") tilemap.getTile(x, y)?.addGraphic(sprites.casa);
+            if (elemento == "b") tilemap.getTile(x, y)?.addGraphic(sprites.predio);
         });
     });
 
-    scene.add(tilemap);
+    return {tilemap: tilemap, level: level};
 }
