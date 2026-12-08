@@ -1,6 +1,6 @@
 import { buildMap } from "./ChunkBuilder";
 import { pixelToChunk } from "../world/CoordsConverter";
-import { CHUNK } from "../config/WorldConfig";
+import { CHUNK, TILE_SIZE } from "../config/WorldConfig";
 import { Scene, TileMap, vec, Vector } from "excalibur";
 
 export class chunkLoader{
@@ -42,7 +42,13 @@ export class chunkLoader{
         });
     }
 
-
+    getLevelAt(pos: Vector){
+        const chunk = pixelToChunk(pos);
+        if(! this.loadedChunks.has(chunk.toString())) return undefined;
+        const tx = Math.floor(pos.x / TILE_SIZE) - chunk.x * CHUNK.size;
+        const ty = Math.floor(pos.y / TILE_SIZE) - chunk.y * CHUNK.size;
+        return this.loadedChunks.get(chunk.toString())?.level[tx][ty];
+    }
 
 }
 

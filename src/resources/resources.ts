@@ -2,7 +2,10 @@ import { ImageSource, Loader } from "excalibur";
 
 // It is convenient to put your resources in one place
 export const Resources = {
-  Tiles: new ImageSource("./images/tilemap.png"),
+  Tiles:    new ImageSource("./images/tilemap.png"),
+  Vampire1: new ImageSource("./images/Vampiro.png"),
+  Vampire2: new ImageSource("./images/Vampira.png"),
+  Main:     new ImageSource("./images/Main.png"),  
 } as const; // the 'as const' is a neat typescript trick to get strong typing on your resources. 
 // So when you type Resources.Sword -> ImageSource
 

@@ -7,7 +7,7 @@ export class Weapon //adicionar estaca
   private ammoSystem: AmmoSystem;
 
   constructor( scene: Scene ){
-    this.ammoSystem = new AmmoSystem( scene, 20 ); 
+    this.ammoSystem = new AmmoSystem( scene, 2000 ); 
   }
 
 

@@ -5,26 +5,31 @@ import {
   PointerButton,
   PointerEvent,
   vec,
-  Rectangle, 
-  Side, 
-  Color,
+  Side,
   Collider,
-  CollisionContact, 
+  CollisionContact,
   CollisionType,
-  Engine, 
+  Engine,
+  SpriteSheet,
 } from "excalibur";
 //import { Resources } from "./resources";
 import { PLAYER_CONFIG } from "../config/PlayerConfig";
 import { WEAPON_CONFIG } from "../config/WeaponConfig";
 import { AmmoIndicator } from "../ui/AmmoIndicator";
 import { Weapon } from "./objects/Weapon";
+import { Resources } from "../resources/resources";
 
 
 export class Player extends Actor {
   private isCharging = false;
   private weapon: Weapon;
   private ammoIndicator: AmmoIndicator;
-  constructor( scene: Scene, ammoIndicator: AmmoIndicator ) {
+  private sprites = SpriteSheet.fromImageSource({
+    image: Resources.Main,
+    grid: { rows: 2, columns: 3, spriteWidth: this.width, spriteHeight: this.height }
+  });
+
+  constructor(scene: Scene, ammoIndicator: AmmoIndicator) {
     super({
       name: 'Player',
       pos: vec(350, 150),
@@ -35,24 +40,14 @@ export class Player extends Actor {
     });
 
     this.collider.useBoxCollider(
-        PLAYER_CONFIG.colliderWidth,
-        PLAYER_CONFIG.colliderHeight
-      
-    );
+      PLAYER_CONFIG.colliderWidth,
+      PLAYER_CONFIG.colliderHeight
 
-    
-    this.graphics.add(
-      new Rectangle({
-        width: PLAYER_CONFIG.width,
-        height: PLAYER_CONFIG.height,
-        color: Color.White
-      }),
-      {
-        offset: vec(0, 0)
-      }
     );
     
-    this.weapon = new Weapon( scene );
+    this.graphics.use(this.sprites.getSprite(0,0))
+
+    this.weapon = new Weapon(scene);
     this.ammoIndicator = ammoIndicator;
   }
 
@@ -141,6 +136,9 @@ export class Player extends Actor {
     const direction = mousePosition.sub(this.pos);
 
     if (direction.magnitude === 0) return;
+
+    if (direction.x < 0) this.graphics.flipHorizontal = true;
+    else this.graphics.flipHorizontal = false;
 
     //this.rotation = direction.toAngle(); //mudar posteriormente para a rotação da arma
   }
