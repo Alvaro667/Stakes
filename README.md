@@ -2,6 +2,8 @@
 
 Jogo top-down em pixel art com base no livro Eu sou a lenda
 
+Não é possível descrever em palavras o trabalho que deu pra fazer esse jogo sozinho, durante a semana de provas. Os sprites foram desenhados por mim e por meu irmão. Não estranhe se notar commits novos, esse jogo se tornou um projeto pessoal, no qual ainda colocarei mais esforço, até sentir que está no ponto. Tentei minimizar ao máximo o uso de IA mesmo no aprendizado, priorizando engenharia reversa do jogo anterior e o estudo do framework excalibur. Talvez eu refaça no Godot, parece bem mais prático. Usei o Claude apenas para busca de erros e quando eu estava realmente travado (algumas funções do jogo anterior não estão disponíveis nessa versão do framework). O dia que caiu a luz na cidade inteira quebrou completamente o ritmo que eu tinha começado. Bem, apesar de não ter terminado as issues, fiz a maioria do que estava previsto no mínimo jogável, faltando basicamente apenas os vampiros e a casa. 
+
 ## Excalibur TypeScript & Vite template
 
 Check out the full documentation @ <https://excaliburjs.com>
