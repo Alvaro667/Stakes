@@ -11,6 +11,7 @@ import { AmmoIndicator } from "../ui/AmmoIndicator";
 import { chunkLoader } from "../world/ChunkManager";
 import { worldSeed } from "../world/CoordsConverter";
 import { CAMERA } from "../config/WorldConfig";
+import { TimeSystem } from "../systems/TimeSystem";
 
 
 export class MyLevel extends Scene {
@@ -18,12 +19,19 @@ export class MyLevel extends Scene {
     private baseSeed: number | undefined = undefined; //input do usuário
     private seed = worldSeed(this.baseSeed)
     private chunks = new chunkLoader(this, this.seed);
+    private times = new TimeSystem();
+    private clockEl = document.getElementById("clock");
+    private lastMinute = -1;
+    private nightEl = document.getElementById("night");
     private player!: Player;
-
-
-
-
+    
+    
+    
+    
     override onInitialize(engine: Engine): void {
+        if(this.clockEl) this.clockEl.hidden = false;   
+        if(this.nightEl) this.nightEl.hidden = false;   
+         
         // Scene.onInitialize is where we recommend you perform the composition for your game
         const ammoIndicator = new AmmoIndicator();
         this.player = new Player(this, ammoIndicator);
@@ -32,7 +40,6 @@ export class MyLevel extends Scene {
         this.camera.pos.clone(this.player.pos);
         this.camera.strategy.elasticToActor(this.player, CAMERA.elasticity, CAMERA.friction);
         this.camera.zoom = CAMERA.zoom;
-
         //console.log(ChunkGenerator.generateLevel(123456, this.chunkCoordenadas));
     }
 
@@ -52,6 +59,17 @@ export class MyLevel extends Scene {
 
     override onPreUpdate(engine: Engine, elapsedMs: number): void {
         this.chunks.update(this.player.pos);
+        this.times.update(elapsedMs);
+
+        const minuto = this.times.horas * 60 + this.times.minutos;
+        if (minuto !== this.lastMinute && this.clockEl) {
+        this.lastMinute = minuto;
+        const horas = String(this.times.horas).padStart(2, "0");
+        const minutos = String(this.times.minutos).padStart(2, "0");
+        this.clockEl.textContent = "Dia " + this.times.dia + " " + horas + ":" + minutos;
+        }
+
+        if(this.nightEl) this.nightEl.style.opacity = String(this.times.opacity);
         // Called before anything updates in the scene
     }
 

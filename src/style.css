@@ -3,3 +3,22 @@
     background-color: black;
   }
 }
+
+#night {
+  position: fixed; 
+  inset: 0; 
+  pointer-events: none; 
+  z-index: 500; 
+  background: radial-gradient(circle at center, rgba(0,0,20,0) 12vmin, rgba(0,0,20,0.92) 35vmin);
+
+}
+
+#clock {
+  position: fixed; top: 16px; right: 16px;
+  z-index: 1000;
+  pointer-events: none;
+  padding: 10px 10px;
+  font-family: monospace; font-size: 20px; color: #f8f4e4;
+  background: rgba(10, 12, 21, 0.2);
+  border: 2px solid #d19a47; border-radius: 6px;
+}
