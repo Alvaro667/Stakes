@@ -26,10 +26,10 @@ const alvaroPack = Resources.Tiles;
 const spriteSheet = SpriteSheet.fromImageSource({
     image: alvaroPack,
     grid: {
-        rows: 12,
+        rows:    12,
         columns: 11,
         spriteHeight: 16,
-        spriteWidth: 16,
+        spriteWidth:  16,
     },
     spacing: {
         margin: {
@@ -40,10 +40,10 @@ const spriteSheet = SpriteSheet.fromImageSource({
 });
 
 sprites = {
-    rua: spriteSheet.getSprite(0, 0),
+    rua:     spriteSheet.getSprite(0, 0),
     calcada: spriteSheet.getSprite(0, 1),
-    predio: spriteSheet.getSprite(0, 2),
-    casa: spriteSheet.getSprite(0, 3),
+    predio:  spriteSheet.getSprite(0, 2),
+    casa:    spriteSheet.getSprite(0, 3),
 }
 
 export function buildMap(coord: Vector, seed: number){
